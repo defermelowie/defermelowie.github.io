@@ -1,0 +1,57 @@
+{#- Rescue point sign, e.g. rescue_sign(code="32-71-034-154", lat=51.1172, lon=5.2175)
+    `lat` and `lon` are in decimal degrees, north and east. Optional: `width` in pixels.
+    Scripts can fill in the `sign-code`, `sign-lat`, `sign-lon` and `sign-qr` elements of a copy. -#}
+{%- set lat_s = lat * 3600 | round | int -%}
+{%- set lon_s = lon * 3600 | round | int -%}
+{%- set lat_d = lat_s / 3600 | round(method="floor") | int -%}
+{%- set lon_d = lon_s / 3600 | round(method="floor") | int -%}
+{%- set lat_m = lat_s % 3600 / 60 | round(method="floor") | int -%}
+{%- set lon_m = lon_s % 3600 / 60 | round(method="floor") | int -%}
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 354 500" width="{{ width | default(value=354) }}" style="max-width: 100%; height: auto" role="img" aria-label="Sign of rescue point {{ code }}" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif" font-weight="bold" text-anchor="middle">
+  <rect width="354" height="500" fill="#fff"/>
+  <!-- Frame -->
+  <path fill="#f00000" fill-rule="evenodd" d="M10 8H344V492H10ZM18 16V481H336V16ZM26 23H329V174H26ZM35 31V166H174V31ZM182 31V166H321V31Z"/>
+  <!-- Forest fire -->
+  <g>
+    <g fill="#8a5a2b"><path d="M71 130h8v22h-8zM129 130h8v22h-8z"/></g>
+    <path fill="#00ad1c" d="M75 56l15 26-7-2 14 24-8-2 16 29-10-3H55l-10 3 16-29-8 2 14-24-7 2z"/>
+    <path fill="#00ad1c" d="M133 48l16 28-7-2 14 25-8-2 17 32-10-3h-44l-10 3 17-32-8 2 14-25-7 2z"/>
+    <path fill="#8fd14f" d="M106 82l10 17-5-1 9 16-5-1 11 20H86l11-20-5 1 9-16-5 1z"/>
+    <path fill="#e4261b" d="M42 160c-4-14 6-20 4-34 8 6 9 13 9 19 5-8 4-17 11-25 0 10 8 14 9 23 6-6 5-15 13-21-1 10 7 14 8 21 5-7 3-15 10-22 0 10 8 13 9 22 6-6 6-15 13-23 0 11 8 15 8 24 5-4 6-10 12-14-2 12 10 18 5 30z"/>
+    <path fill="#f7931e" d="M49 162c-3-10 4-14 3-22 6 4 7 9 8 13 4-5 4-11 9-17 1 8 7 10 8 16 4-4 5-10 10-15 0 8 6 10 8 15 4-5 4-11 9-16 1 8 7 10 8 16 5-5 5-10 10-16 1 8 7 11 8 17 3-3 4-6 8-9 0 8 6 11 3 18z"/>
+    <path fill="#ffe135" d="M58 163c-2-6 3-9 3-14 5 3 6 6 6 9 3-3 4-7 7-10 1 5 5 7 6 11 3-3 4-7 8-10 0 5 5 7 6 11 4-3 4-7 8-10 1 5 5 7 6 11 3-3 5-7 8-10 1 5 5 7 4 12z"/>
+  </g>
+  <!-- First aid -->
+  <path fill="#00ad1c" d="M186 35H317V162H186Z"/>
+  <path fill="#fff" d="M233 48H271V79H302V117H271V149H233V117H201V79H233Z"/>
+  <!-- Emergency number -->
+  <text x="177" y="185" font-size="11" textLength="302" lengthAdjust="spacingAndGlyphs">Alarmnummer - Appel d'urgence - Notruf - Emergency call</text>
+  <!-- 112, drawn since the shape of the digits depends on the font -->
+  <path d="M135 202V269H122V222Q115 228 106 230V218Q111 217 117 212T125 202ZM187 202V269H174V222Q167 228 158 230V218Q163 217 169 212T177 202Z"/>
+  <path d="M249.5 257V269H205Q206 261 209 255T222 241L230 234Q236 228 236 221Q236 212 228 212Q221 212 219 222L206 221Q208 202 228.5 202Q249.5 202 249.5 220Q249.5 227 246 233T234 246L227 253Q225 255 224.5 257Z"/>
+  <defs>
+    <g id="rescue-sign-phone">
+      <path d="M20 0h4v16h-4z"/>
+      <rect y="12" width="24" height="46" rx="3"/>
+      <path fill="#fff" d="M2 15h20v18H2zM3 36h5v4H3zM9.5 36h5v4h-5zM16 36h5v4h-5zM3 41.5h5v4H3zM9.5 41.5h5v4h-5zM16 41.5h5v4h-5zM3 47h5v4H3zM9.5 47h5v4h-5zM16 47h5v4h-5zM3 52.5h5v3H3zM9.5 52.5h5v3h-5zM16 52.5h5v3h-5z"/>
+    </g>
+  </defs>
+  <use xlink:href="#rescue-sign-phone" x="41" y="210"/>
+  <use xlink:href="#rescue-sign-phone" x="289" y="210"/>
+  <!-- Rescue point -->
+  <path fill="#ffff00" stroke="#f00000" stroke-width="9" d="M30.5 293H323.5V433H30.5Z"/>
+  <text x="177" y="323" font-size="25" textLength="202" lengthAdjust="spacingAndGlyphs">REDDINGSPUNT</text>
+  <text x="177" y="348" font-size="17" textLength="278" lengthAdjust="spacingAndGlyphs">Point de sauvetage - Rettungspunkt</text>
+  <text x="177" y="370" font-size="17">Rescue point</text>
+  <text class="sign-code" x="177" y="417" font-size="41" textLength="276" lengthAdjust="spacingAndGlyphs">{{ code }}</text>
+  <!-- Position -->
+  <g font-size="12" text-anchor="start">
+    <text x="27" y="457">N</text><text class="sign-lat" x="43" y="457">{{ lat_d }}° {{ lat_m }}' {{ lat_s % 60 }}"</text>
+    <text x="27" y="471">O</text><text class="sign-lon" x="43" y="471">{{ lon_d }}° {{ lon_m }}' {{ lon_s % 60 }}"</text>
+  </g>
+  <!-- Placeholder for the QR code: cannot be scanned, unless a script fills it in -->
+  <svg class="sign-qr" x="297" y="443" width="32" height="32" viewBox="0 0 32 32">
+    <path fill-rule="evenodd" d="M0 0h10v10H0zM1.5 1.5v7h7v-7zM22 0h10v10H22zM23.5 1.5v7h7v-7zM0 22h10v10H0zM1.5 23.5v7h7v-7z M3 3h4v4H3zM25 3h4v4h-4zM3 25h4v4H3zM13 0h3v3h-3zM18 4h2v4h-2zM13 6h3v4h-3zM0 13h4v2H0zM6 12h3v4H6zM12 13h4v4h-4zM18 12h3v2h-3zM23 13h4v3h-4zM29 12h3v5h-3zM2 18h5v2H2zM10 19h3v3h-3zM16 18h5v3h-5zM24 19h3v4h-3zM13 24h3v2h-3zM18 23h3v4h-3zM29 20h3v3h-3zM12 28h4v4h-4zM19 29h4v3h-4zM25 26h4v3h-4zM30 29h2v3h-2z"/>
+  </svg>
+  <text x="177" y="490" font-size="8.5" fill="#fff" textLength="150" lengthAdjust="spacingAndGlyphs">DIT BORD KAN UW LEVEN REDDEN!</text>
+</svg>

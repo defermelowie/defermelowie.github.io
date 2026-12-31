@@ -1,0 +1,19 @@
+[package]
+name = "emergency-access-points"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+anyhow = "1"
+geo = "0.30"
+qrcodegen = "1.8"
+serde_json = "1"
+wasm-bindgen = "0.2"
+
+# CLI only
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "rustls-tls-native-roots"] }
