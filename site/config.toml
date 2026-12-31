@@ -63,6 +63,7 @@ fancy_code = true
 dynamic_note = true
 stylesheets = [
     "searchbar.css",
+    "alerts.css",
 ]
 
 # Configuration of the link checker.
