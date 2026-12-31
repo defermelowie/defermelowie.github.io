@@ -13,7 +13,7 @@ The sign is drawn from the official list, so the real one may differ.
 Points that are more than 50 m apart are marked as `too far`.
 
 > **This comparison is meant to identify survey targets**: points that are worth visiting to check the sign and its position.
-> Do not copy codes or coordinates from the official list into OpenStreetMap, since its [terms of use](https://crisis-limburg.be/disclaimer/) only allow personal use.
+> Don't copy codes or coordinates from the official list into OpenStreetMap, since its [terms of use](https://crisis-limburg.be/disclaimer/) only allow personal use.
 
 <p id="poi-status" role="status">Loading data from OpenStreetMap&hellip;</p>
 
