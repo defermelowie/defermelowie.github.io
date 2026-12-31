@@ -17,6 +17,9 @@ fn source_dir() -> Result<PathBuf> {
         .context("site source directory does not exist")
 }
 
+/// Container image that provides zola
+const ZOLA_IMAGE: &str = "ghcr.io/getzola/zola:v0.20.0";
+
 /// Get a list of source directories for all wasm modules
 fn wasm_source_dirs() -> Result<Vec<PathBuf>> {
     let entries = Path::new("wasm/")
@@ -89,12 +92,8 @@ fn setup(sh: &Shell) -> Result<()> {
     // Init submodules
     cmd!(sh, "git submodule update --init").run()?;
 
-    // Install zola
-    cmd!(
-        sh,
-        "cargo install --locked --git https://github.com/getzola/zola"
-    )
-    .run()?;
+    // Fetch zola
+    cmd!(sh, "podman pull {ZOLA_IMAGE}").run()?;
 
     // Install wasm-pack
     cmd!(sh, "cargo install --locked wasm-pack").run()?;
@@ -106,24 +105,38 @@ fn setup(sh: &Shell) -> Result<()> {
 fn serve(sh: &Shell) -> Result<()> {
     let source_dir = source_dir()?;
 
-    // Serve site
-    sh.change_dir(source_dir);
-    cmd!(sh, "zola serve").run()?;
+    // Serve site on http://127.0.0.1:1111
+    // The host network is used since live reload needs a second port, picked by zola.
+    // `--force` lets zola rebuild into its output directory inside the container.
+    // SELinux labels are disabled to avoid relabeling the mounted files.
+    cmd!(
+        sh,
+        "podman run --rm --init --network host --security-opt label=disable
+            --volume {source_dir}:/site:ro --workdir /site
+            {ZOLA_IMAGE} serve --force --output-dir /tmp/public"
+    )
+    .run()?;
 
     // Return success
     Ok(())
 }
 
 fn build(sh: &Shell) -> Result<()> {
-    let source_dir = source_dir()?;
     let output_dir = build_dir()?;
 
     // Remove old builds
     clean(sh)?;
 
     // First, build the site
-    sh.change_dir(source_dir);
-    cmd!(sh, "zola build --output-dir {output_dir}").run()?;
+    // Mount the parent directory, since zola itself creates the output directory
+    let root = output_dir.parent().context("build directory has no parent")?;
+    cmd!(
+        sh,
+        "podman run --rm --network none --security-opt label=disable
+            --volume {root}:/blog --workdir /blog/site
+            {ZOLA_IMAGE} build --output-dir /blog/public"
+    )
+    .run()?;
 
     // Return success
     Ok(())

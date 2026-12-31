@@ -31,11 +31,6 @@ jobs:
         with:
             toolchain: stable
 
-      - name: Setup Zola
-        uses: taiki-e/install-action@v2.90.11
-        with:
-          tool: zola@0.20.0
-
       - name: Build site
         run: cargo xtask build
 
