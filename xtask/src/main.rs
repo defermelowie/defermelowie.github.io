@@ -18,7 +18,7 @@ fn source_dir() -> Result<PathBuf> {
 }
 
 /// Container image that provides zola
-const ZOLA_IMAGE: &str = "ghcr.io/getzola/zola:v0.20.0";
+const ZOLA_IMAGE: &str = "ghcr.io/getzola/zola:v0.21.0";
 
 /// Get a list of source directories for all wasm modules
 fn wasm_source_dirs() -> Result<Vec<PathBuf>> {

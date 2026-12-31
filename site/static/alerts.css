@@ -1,0 +1,21 @@
+/* GitHub style alerts: zola only adds the class, not the label */
+blockquote[class^="markdown-alert-"] {
+    border-left-color: var(--alert-color);
+}
+
+blockquote[class^="markdown-alert-"]::before {
+    color: var(--alert-color);
+    font-weight: bold;
+}
+
+.markdown-alert-note { --alert-color: #2f81f7; }
+.markdown-alert-tip { --alert-color: #2da44e; }
+.markdown-alert-important { --alert-color: #a371f7; }
+.markdown-alert-warning { --alert-color: #bf8700; }
+.markdown-alert-caution { --alert-color: #e5534b; }
+
+.markdown-alert-note::before { content: "Note"; }
+.markdown-alert-tip::before { content: "Tip"; }
+.markdown-alert-important::before { content: "Important"; }
+.markdown-alert-warning::before { content: "Warning"; }
+.markdown-alert-caution::before { content: "Caution"; }
