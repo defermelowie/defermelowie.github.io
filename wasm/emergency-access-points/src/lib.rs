@@ -1,6 +1,7 @@
 //! Compare the official list of rescue points with OpenStreetMap data.
 //! Shared by the command-line tool (`main.rs`) and the wasm module.
 mod issues;
+mod qr;
 
 use anyhow::{bail, ensure, Context, Result};
 use geo::{Distance, Haversine, Point};

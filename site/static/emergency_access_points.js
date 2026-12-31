@@ -1,6 +1,69 @@
 /* @ts-self-types="./emergency_access_points.d.ts" */
 
 /**
+ * A QR code as an SVG path, without the white border around it.
+ */
+export class Qr {
+    static __wrap(ptr) {
+        const obj = Object.create(Qr.prototype);
+        obj.__wbg_ptr = ptr;
+        QrFinalization.register(obj, obj.__wbg_ptr, obj);
+        return obj;
+    }
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        QrFinalization.unregister(this);
+        return ptr;
+    }
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_qr_free(ptr, 0);
+    }
+    /**
+     * The `d` attribute: one rectangle for each horizontal run of dark modules.
+     * @returns {string}
+     */
+    get path() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.__wbg_get_qr_path(this.__wbg_ptr);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+    }
+    /**
+     * Width and height, for the `viewBox`.
+     * @returns {number}
+     */
+    get size() {
+        const ret = wasm.__wbg_get_qr_size(this.__wbg_ptr);
+        return ret;
+    }
+    /**
+     * The `d` attribute: one rectangle for each horizontal run of dark modules.
+     * @param {string} arg0
+     */
+    set path(arg0) {
+        const ptr0 = passStringToWasm0(arg0, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN;
+        wasm.__wbg_set_qr_path(this.__wbg_ptr, ptr0, len0);
+    }
+    /**
+     * Width and height, for the `viewBox`.
+     * @param {number} arg0
+     */
+    set size(arg0) {
+        wasm.__wbg_set_qr_size(this.__wbg_ptr, arg0);
+    }
+}
+if (Symbol.dispose) Qr.prototype[Symbol.dispose] = Qr.prototype.free;
+
+/**
  * For JavaScript: takes the Overpass response text, returns a JSON array of rows.
  * @param {string} overpass_json
  * @returns {string}
@@ -24,6 +87,21 @@ export function compare(overpass_json) {
     } finally {
         wasm.__wbindgen_free(deferred3_0, deferred3_1, 1);
     }
+}
+
+/**
+ * For JavaScript: encode a text in the smallest QR code that fits.
+ * @param {string} text
+ * @returns {Qr}
+ */
+export function qr(text) {
+    const ptr0 = passStringToWasm0(text, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+    const len0 = WASM_VECTOR_LEN;
+    const ret = wasm.qr(ptr0, len0);
+    if (ret[2]) {
+        throw takeFromExternrefTable0(ret[1]);
+    }
+    return Qr.__wrap(ret[0]);
 }
 
 /**
@@ -55,6 +133,9 @@ function __wbg_get_imports() {
             const ret = Error(getStringFromWasm0(arg0, arg1));
             return ret;
         },
+        __wbg___wbindgen_throw_5fdf39e2e70b75b3: function(arg0, arg1) {
+            throw new Error(getStringFromWasm0(arg0, arg1));
+        },
         __wbindgen_init_externref_table: function() {
             const table = wasm.__wbindgen_externrefs;
             table.set(0, undefined);
@@ -69,6 +150,10 @@ function __wbg_get_imports() {
         "./emergency_access_points_bg.js": import0,
     };
 }
+
+const QrFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_qr_free(ptr, 1));
 
 function getStringFromWasm0(ptr, len) {
     ptr = ptr >>> 0;

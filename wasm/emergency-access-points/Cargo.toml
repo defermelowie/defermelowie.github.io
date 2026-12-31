@@ -10,6 +10,7 @@ crate-type = ["cdylib", "rlib"]
 [dependencies]
 anyhow = "1"
 geo = "0.30"
+qrcodegen = "1.8"
 serde_json = "1"
 wasm-bindgen = "0.2"
 

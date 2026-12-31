@@ -17,6 +17,7 @@ Run the tests with `cargo test`.
 `cargo xtask wasm`, from the root of the repository, builds the library as a wasm module.
 It exports `query()`, the query to send to Overpass, and `compare(overpassJson)`, which takes the text of an Overpass response and returns
 a JSON array with every point, including those without issues. The page has to send the Overpass request itself.
+It also exports `qr(text)`, which draws the QR code of a sign as an SVG path.
 
 ## How points are matched
 
@@ -48,6 +49,7 @@ In the JSON, `osm_last_edit` is the last edit of any kind, so it does not prove 
 - `src/lib.rs`: reads both datasets, matches points; also the wasm export
 - `src/main.rs`: the command-line tool
 - `src/issues.rs`: the checks
+- `src/qr.rs`: QR codes for the drawings of the signs
 - `src/overpass.rs`: Overpass API client
 - `src/limburg.overpassql`: the query; also works in overpass-turbo
 
